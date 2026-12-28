@@ -87,6 +87,25 @@ export async function saveItem(
   return { ok: true, id };
 }
 
+/** Copies an item to the end of its list. The copy starts hidden, so it can be edited first. */
+export async function copyItem(
+  kind: string,
+  id: string,
+): Promise<ActionResult> {
+  if (!(await isAdmin())) return signedOut;
+  if (!isKind(kind)) return unknown;
+  const original = await store.readItem(kind, id);
+  if (!original) return unknown;
+  const title = `${original.data.title} (copy)`;
+  const created = await store.insertItem(
+    kind,
+    { ...original.data, title },
+    true,
+  );
+  publish();
+  return { ok: true, id: created };
+}
+
 export async function deleteItem(
   kind: string,
   id: string,

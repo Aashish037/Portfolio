@@ -79,6 +79,7 @@ export const kindInfo: Record<
           { value: "video-call", label: "Video call" },
           { value: "delivery-route", label: "Delivery route" },
           { value: "gesture-scan", label: "Gesture scan" },
+          { value: "deploy-log", label: "Deployment terminal" },
         ],
       },
       {
@@ -150,6 +151,15 @@ export const settingsInfo: Record<
         help: `Shown one after another under the first line. ${COMMAS}`,
       },
       { name: "intro", label: "Summary", type: "long", help: NO_BREAK },
+      {
+        name: "diagram",
+        label: "Diagram",
+        type: "select",
+        options: [
+          { value: "tenants", label: "Clients and permission check" },
+          { value: "pipeline", label: "Deployment pipeline" },
+        ],
+      },
       { name: "caption", label: "Text under the diagram", type: "text" },
     ],
   },

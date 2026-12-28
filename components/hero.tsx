@@ -1,5 +1,6 @@
 import { Copy } from "@/components/copy";
 import { CopyEmail } from "@/components/copy-email";
+import { PipelineDiagram } from "@/components/drawings/pipeline-diagram";
 import { TenantDiagram } from "@/components/drawings/tenant-diagram";
 import { FactStrip } from "@/components/fact-strip";
 import { HeroName } from "@/components/hero-name";
@@ -47,7 +48,11 @@ export function Hero({ settings }: { settings: Settings }) {
             </div>
           </div>
           <figure className="in hero-figure" style={afterIntro(0.4)}>
-            <TenantDiagram />
+            {hero.diagram === "pipeline" ? (
+              <PipelineDiagram />
+            ) : (
+              <TenantDiagram />
+            )}
             <figcaption>{hero.caption}</figcaption>
           </figure>
         </div>

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import {
+  copyItem,
   deleteItem,
   moveItem,
   setItemHidden,
@@ -28,7 +29,11 @@ export function ItemList({ kind, items }: { kind: Kind; items: Row[] }) {
     });
 
   const remove = (row: Row) => {
-    if (confirm(`Delete "${row.title}"? This can't be undone.`)) {
+    if (
+      confirm(
+        `Delete "${row.title}"? This can't be undone. To keep it for later, use Hide instead.`,
+      )
+    ) {
       run(() => deleteItem(kind, row.id));
     }
   };
@@ -72,6 +77,22 @@ export function ItemList({ kind, items }: { kind: Kind; items: Row[] }) {
                 onClick={() => run(() => moveItem(kind, row.id, "down"))}
               >
                 ↓
+              </button>
+              <Link
+                href={`/admin/${kind}/${row.id}`}
+                className="btn solid btn-small"
+                aria-label={`Edit ${row.title}`}
+              >
+                Edit
+              </Link>
+              <button
+                type="button"
+                className="btn ghost btn-small"
+                aria-label={`Copy ${row.title}`}
+                disabled={pending}
+                onClick={() => run(() => copyItem(kind, row.id))}
+              >
+                Copy
               </button>
               <button
                 type="button"

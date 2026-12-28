@@ -143,6 +143,16 @@ export async function moveItem(kind: Kind, id: string, step: 1 | -1) {
     where item.id::text = o.id`;
 }
 
+/** Everything that is saved, exactly as stored. */
+export async function readBackup() {
+  const sql = db();
+  const [settings, items] = await sql.transaction([
+    sql`select data from site_settings where id = 1`,
+    sql`select kind, position, hidden, data from content_items order by kind, position, id`,
+  ]);
+  return { settings: settings[0]?.data ?? null, items };
+}
+
 /** Whether any saved content still points at an uploaded file. */
 export async function isFileUsed(url: string) {
   const rows = await db()`

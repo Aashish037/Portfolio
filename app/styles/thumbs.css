@@ -111,6 +111,65 @@
   }
 }
 
+.pf .frame-deploy-log {
+  background: var(--surf);
+}
+
+/* Release steps: ticked off one by one, then the run starts again. */
+.pf .log-step {
+  animation: log-step 9s ease-out infinite backwards;
+}
+
+@keyframes log-step {
+  0% {
+    opacity: 0;
+  }
+
+  5%,
+  60% {
+    opacity: 1;
+  }
+
+  66%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* A change moving through the pipeline. Hidden when motion is off. */
+.pf .pulse {
+  stroke-dasharray: 0.2 2;
+  stroke-dashoffset: 0.21;
+  animation: pulse 4s linear infinite;
+}
+
+.pf .pulse-late {
+  animation-name: pulse-late;
+}
+
+@keyframes pulse {
+  0% {
+    stroke-dashoffset: 0.21;
+  }
+
+  40%,
+  100% {
+    stroke-dashoffset: -1.01;
+  }
+}
+
+@keyframes pulse-late {
+  0%,
+  45% {
+    stroke-dashoffset: 0.21;
+  }
+
+  85%,
+  100% {
+    stroke-dashoffset: -1.01;
+  }
+}
+
 /* Hand signs: each one lights up while the detection frame is on it. */
 .pf .sign {
   transform-box: fill-box;

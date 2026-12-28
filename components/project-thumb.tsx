@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { DeliveryRoute } from "@/components/drawings/delivery-route";
+import { DeployLog } from "@/components/drawings/deploy-log";
 import { GestureScan } from "@/components/drawings/gesture-scan";
 import { VideoCall } from "@/components/drawings/video-call";
 import type { DrawingName, Project } from "@/lib/schema";
@@ -8,6 +9,7 @@ const drawings: Record<DrawingName, React.ComponentType> = {
   "video-call": VideoCall,
   "delivery-route": DeliveryRoute,
   "gesture-scan": GestureScan,
+  "deploy-log": DeployLog,
 };
 
 /** A real screenshot, moving slowly inside a browser window or a phone. */

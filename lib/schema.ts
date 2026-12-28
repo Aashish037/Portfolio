@@ -33,7 +33,11 @@ export const drawingNames = [
   "video-call",
   "delivery-route",
   "gesture-scan",
+  "deploy-log",
 ] as const;
+
+/** The diagram beside the summary. */
+export const heroDiagrams = ["tenants", "pipeline"] as const;
 
 /** How a project picture is shown. */
 export const imageStyles = ["full", "browser", "phone"] as const;
@@ -53,6 +57,7 @@ export const settingsSchemas = {
     lead: text,
     rolling: list.min(1, "Add at least one."),
     intro: text,
+    diagram: z.enum(heroDiagrams).default("tenants"),
     caption: text,
   }),
   strip: z.object({

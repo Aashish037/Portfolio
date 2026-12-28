@@ -5,9 +5,9 @@ import type { Certificate, Content, Project, Skill, Stop } from "./schema";
 const site = {
   name: "Asish Singh",
   fullName: "Asish Kumar Singh",
-  title: "Asish Singh, software developer",
+  title: "Asish Singh, software developer moving into DevOps",
   description:
-    "Software developer in Kolkata building backend services, REST APIs, data models and mobile apps.",
+    "Software developer in Kolkata moving into DevOps: backend services, REST APIs, Linux, and automated builds and deployments.",
   email: "Aashishsingh1317@gmail.com",
   resume: "/resume.pdf",
   linkedin: "https://www.linkedin.com/in/asish037/",
@@ -15,12 +15,18 @@ const site = {
 };
 
 const hero = {
-  lead: "Software developer building",
-  rolling: ["backend services", "REST APIs", "data models", "mobile apps"],
+  lead: "Moving into DevOps with",
+  rolling: [
+    "CI/CD pipelines",
+    "backend services",
+    "Linux and shell",
+    "REST APIs",
+  ],
   intro:
-    "I have over a year of experience in [full-stack] web and mobile development. At Riskman Consulting I build the backend of a [multi-tenant] compliance platform. Before that, I shipped React Native apps end to end.",
+    "I'm a software developer with over a year of experience, now moving into DevOps. At Riskman Consulting I build the backend of a [multi-tenant] compliance platform. I also work with Linux and shell scripting, and this site ships through an automated pipeline.",
+  diagram: "pipeline" as const,
   caption:
-    "What I work on: many clients share one platform, and each sees only its own data.",
+    "How this site ships: every push is checked and built, and only a passing build goes live.",
 };
 
 const facts = [
@@ -31,8 +37,8 @@ const facts = [
   },
   {
     label: "Core stack",
-    title: "Django, Next.js",
-    text: "React Native, TypeScript",
+    title: "Django, PostgreSQL",
+    text: "Linux, shell scripting",
   },
   {
     label: "Degree",
@@ -85,6 +91,20 @@ const experience: Stop[] = [
 ];
 
 const projects: Project[] = [
+  {
+    title: "Portfolio and CMS",
+    summary:
+      "This website, with its own admin panel. Every push is linted, [type-checked] and built, and a failed check stops the release.",
+    resultStrong: "Automatic releases",
+    resultText: "to Vercel on every push to the main branch.",
+    tags: ["Next.js", "TypeScript", "PostgreSQL", "GitHub Actions", "Vercel"],
+    linkLabel: "View the code",
+    linkHref: "https://github.com/Aashish037/Portfolio",
+    drawing: "deploy-log",
+    imageUrl: "",
+    imageAlt: "",
+    imageStyle: "full",
+  },
   {
     title: "LetsMeet",
     summary:
@@ -147,6 +167,20 @@ const projects: Project[] = [
 
 const skills: Skill[] = [
   {
+    title: "DevOps and tools",
+    tags: [
+      "Linux",
+      "Shell scripting",
+      "Git and GitHub",
+      "GitHub Actions",
+      "Vercel",
+      "Celery",
+      "Postman",
+      "Figma",
+    ],
+    note: "This site is checked by GitHub Actions and runs on Vercel",
+  },
+  {
     title: "Backend",
     tags: [
       "Django",
@@ -165,15 +199,7 @@ const skills: Skill[] = [
   },
   {
     title: "Languages",
-    tags: [
-      "JavaScript",
-      "TypeScript",
-      "Python",
-      "SQL",
-      "HTML5",
-      "CSS3",
-      "Shell scripting",
-    ],
+    tags: ["JavaScript", "TypeScript", "Python", "SQL", "HTML5", "CSS3"],
     note: "Python at Riskman, TypeScript in LetsMeet and GrubHub",
   },
   {
@@ -190,11 +216,6 @@ const skills: Skill[] = [
       "Agile and Scrum",
     ],
     note: "Tenant isolation at Riskman, API integration at Kus",
-  },
-  {
-    title: "Tools",
-    tags: ["Linux", "Celery", "Git and GitHub", "Postman", "Figma", "Vercel"],
-    note: "LetsMeet runs on Vercel, project code is on GitHub",
   },
 ];
 
@@ -233,14 +254,14 @@ const certificates: Certificate[] = [
 
 const contact = {
   heading: "Have something to build? Write to me.",
-  text: "Email is the quickest way to reach me about a role or a project.",
+  text: "Email is the quickest way to reach me about a DevOps role or a project.",
 };
 
 const headings = {
   experienceTitle: "Experience",
   experienceIntro: "Backend on a live SaaS product now, mobile before it.",
   workTitle: "Selected work",
-  workIntro: "Three projects I built across web, mobile and machine learning.",
+  workIntro: "Projects I built across web, mobile and machine learning.",
   skillsTitle: "Skills",
   skillsIntro: "What I use, and where I have used it.",
   educationTitle: "Education and certificates",

@@ -37,7 +37,12 @@ export default async function AdminHome() {
 
   return (
     <>
-      <h1>Your portfolio</h1>
+      <div className="admin-title">
+        <h1>Your portfolio</h1>
+        <a href="/admin/backup" className="btn ghost" download>
+          Download a backup
+        </a>
+      </div>
       <p className="muted">Changes appear on the website when you save.</p>
       <ul className="admin-cards">
         {(Object.keys(settingsInfo) as SettingsSection[]).map((section) => (
