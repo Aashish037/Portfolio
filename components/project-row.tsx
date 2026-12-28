@@ -1,38 +1,13 @@
-import Image from "next/image";
 import { Copy } from "@/components/copy";
-import { DeliveryRoute } from "@/components/drawings/delivery-route";
-import { GestureScan } from "@/components/drawings/gesture-scan";
-import { VideoCall } from "@/components/drawings/video-call";
 import { ArrowIcon, ExternalLink } from "@/components/external-link";
+import { ProjectThumb } from "@/components/project-thumb";
 import { Tags } from "@/components/tags";
-import type { DrawingName, Project } from "@/lib/schema";
-
-const drawings: Record<DrawingName, React.ComponentType> = {
-  "video-call": VideoCall,
-  "delivery-route": DeliveryRoute,
-  "gesture-scan": GestureScan,
-};
+import type { Project } from "@/lib/schema";
 
 export function ProjectRow({ project }: { project: Project }) {
-  const Drawing = drawings[project.drawing];
-
   return (
     <article className="job" data-reveal="">
-      {project.imageUrl ? (
-        <div className="frame">
-          <Image
-            src={project.imageUrl}
-            alt={project.imageAlt}
-            fill
-            sizes="(max-width: 900px) 100vw, 352px"
-            className="art thumb"
-          />
-        </div>
-      ) : (
-        <div className={`frame frame-${project.drawing}`}>
-          <Drawing />
-        </div>
-      )}
+      <ProjectThumb project={project} />
       <div className="job-text">
         <h3 className="title">{project.title}</h3>
         <p className="pretty">

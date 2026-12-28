@@ -61,6 +61,17 @@ export const kindInfo: Record<
         help: "Read aloud to people who can't see the image.",
       },
       {
+        name: "imageStyle",
+        label: "Show the thumbnail",
+        type: "select",
+        help: "The browser and phone styles move slowly. Use a wide screenshot for the browser and a tall one for the phone.",
+        options: [
+          { value: "full", label: "As a full picture" },
+          { value: "browser", label: "In a moving browser window" },
+          { value: "phone", label: "In a moving phone" },
+        ],
+      },
+      {
         name: "drawing",
         label: "Drawing",
         type: "select",

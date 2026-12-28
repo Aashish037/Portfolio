@@ -102,8 +102,10 @@ const projects: Project[] = [
     linkLabel: "Open the live site",
     linkHref: "https://meetup-steel-sigma.vercel.app/",
     drawing: "video-call",
-    imageUrl: "",
-    imageAlt: "",
+    imageUrl: "/thumbnails/letsmeet.webp",
+    imageAlt:
+      "LetsMeet home screen with the time and buttons to start, join and schedule a meeting",
+    imageStyle: "browser",
   },
   {
     title: "GrubHub",
@@ -123,8 +125,9 @@ const projects: Project[] = [
     linkLabel: "View the code",
     linkHref: "https://github.com/Aashish037/GrubHub",
     drawing: "delivery-route",
-    imageUrl: "",
-    imageAlt: "",
+    imageUrl: "/thumbnails/grubhub.webp",
+    imageAlt: "GrubHub home screen on a phone, listing food offers",
+    imageStyle: "phone",
   },
   {
     title: "RPS ML App",
@@ -138,6 +141,7 @@ const projects: Project[] = [
     drawing: "gesture-scan",
     imageUrl: "",
     imageAlt: "",
+    imageStyle: "full",
   },
 ];
 

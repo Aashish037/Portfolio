@@ -23,7 +23,7 @@ const file = z
 const uploadedImage = z
   .string()
   .regex(
-    /^(|https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\/\S+)$/i,
+    /^(|\/thumbnails\/[\w-]+\.webp|https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\/\S+)$/i,
     "Upload the image here instead of pasting a link.",
   );
 
@@ -34,6 +34,9 @@ export const drawingNames = [
   "delivery-route",
   "gesture-scan",
 ] as const;
+
+/** How a project picture is shown. */
+export const imageStyles = ["full", "browser", "phone"] as const;
 
 export const settingsSchemas = {
   site: z.object({
@@ -93,6 +96,7 @@ export const itemSchemas = {
       drawing: z.enum(drawingNames),
       imageUrl: uploadedImage,
       imageAlt: optional,
+      imageStyle: z.enum(imageStyles).default("full"),
     })
     .refine((p) => !p.linkHref || p.linkLabel, {
       path: ["linkLabel"],

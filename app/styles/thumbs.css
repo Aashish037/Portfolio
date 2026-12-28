@@ -1,0 +1,138 @@
+/* Project thumbnails: screenshots in a browser window or phone, and the hand signs. */
+.pf .frame-browser {
+  background: var(--fill);
+}
+
+.pf .frame-phone {
+  background: var(--surf);
+}
+
+/* The sizes below are relative to this box, so any picture shape works. */
+.pf .stage {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+
+.pf .device-browser {
+  position: absolute;
+  inset: 11% 7%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #0c1a16;
+}
+
+.pf .browser-bar {
+  flex: none;
+  height: 18px;
+  background:
+    radial-gradient(circle at 12px 9px, #86ddb4 3px, transparent 3.5px),
+    radial-gradient(circle at 24px 9px, #9db0ac 3px, transparent 3.5px),
+    radial-gradient(circle at 36px 9px, #495d57 3px, transparent 3.5px);
+}
+
+.pf .screen {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.pf .device-browser .screen {
+  container-type: size;
+}
+
+/* The whole height shows, and the window slides across the width. */
+.pf .device-browser img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: auto;
+  max-width: none;
+  min-width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: pan-across 16s ease-in-out infinite alternate;
+}
+
+/* The phone is taller than the frame, so it moves up to show the rest. */
+.pf .device-phone {
+  position: absolute;
+  top: 9cqh;
+  left: 50%;
+  display: block;
+  box-sizing: border-box;
+  width: 46cqw;
+  aspect-ratio: 9 / 19;
+  margin-left: -23cqw;
+  padding: 5px;
+  border-radius: 24px;
+  background: #0c1a16;
+  outline: 1px solid #4b8a74;
+  animation: pan-down 14s ease-in-out infinite alternate;
+}
+
+.pf .device-phone .screen {
+  height: 100%;
+  border-radius: 19px;
+}
+
+.pf .device-phone img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+@keyframes pan-across {
+  0%,
+  12% {
+    transform: none;
+  }
+
+  88%,
+  100% {
+    transform: translateX(min(0px, calc(100cqw - 100%)));
+  }
+}
+
+@keyframes pan-down {
+  0%,
+  12% {
+    transform: none;
+  }
+
+  88%,
+  100% {
+    transform: translateY(min(0px, calc(82cqh - 100%)));
+  }
+}
+
+/* Hand signs: each one lights up while the detection frame is on it. */
+.pf .sign {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sign 8s ease-in-out infinite;
+}
+
+@keyframes sign {
+  0%,
+  27% {
+    opacity: 1;
+    transform: none;
+  }
+
+  35%,
+  92% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}

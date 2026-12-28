@@ -10,6 +10,8 @@ import "./styles/motion.css";
 import "./styles/responsive.css";
 import "./styles/ui.css";
 import "./styles/ui-sections.css";
+import "./styles/thumbs.css";
+import "./styles/scrollbar.css";
 
 const hostGrotesk = Host_Grotesk({
   subsets: ["latin"],
@@ -40,7 +42,10 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
-      <body className={hostGrotesk.variable}>{children}</body>
+      {/* Browser extensions such as Grammarly add attributes to <body> before React starts. */}
+      <body className={hostGrotesk.variable} suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   );
 }

@@ -1,0 +1,39 @@
+/* Scrollbars in the site's greens. The colours sit on <html>, because the page scrollbar belongs to it. */
+html {
+  --scroll-track: #f0f8ff;
+  --scroll-thumb: #4b8a74;
+  --scroll-hover: #0e5a40;
+}
+
+html[data-theme="dark"] {
+  --scroll-track: #0a1012;
+  --scroll-thumb: #3f8467;
+  --scroll-hover: #86ddb4;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scroll-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border: 3px solid var(--scroll-track);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-hover);
+}
+
+/* Firefox. Kept apart, because in Chrome this property would switch off the styles above. */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+    scrollbar-width: thin;
+  }
+}
