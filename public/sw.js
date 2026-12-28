@@ -1,49 +1,15 @@
-const CACHE_NAME = "portfolio-cache-v1";
-const urlsToCache = [
-  "/",
-  "/about",
-  "/projects",
-  "/skills",
-  "/contact",
-  "/globals.css",
-  "/documents/Asish-Kumar-Singh-Resume.pdf",
-  "/images/Chess.png",
-  "/images/letsMeet.png",
-  "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg",
-];
+// The previous site cached its pages here and always served them first.
+// This version clears those caches, removes itself and reloads open tabs, so returning visitors get the current site.
+self.addEventListener("install", () => self.skipWaiting());
 
-// Install event - cache resources
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      console.log("Opened cache");
-      return cache.addAll(urlsToCache);
-    })
-  );
-});
-
-// Fetch event - serve from cache if available
-self.addEventListener("fetch", (event) => {
-  event.respondWith(
-    caches.match(event.request).then((response) => {
-      // Return cached version or fetch from network
-      return response || fetch(event.request);
-    })
-  );
-});
-
-// Activate event - clean up old caches
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames.map((cacheName) => {
-          if (cacheName !== CACHE_NAME) {
-            console.log("Deleting old cache:", cacheName);
-            return caches.delete(cacheName);
-          }
-        })
-      );
-    })
+    (async () => {
+      const names = await caches.keys();
+      await Promise.all(names.map((name) => caches.delete(name)));
+      await self.registration.unregister();
+      const tabs = await self.clients.matchAll({ type: "window" });
+      await Promise.all(tabs.map((tab) => tab.navigate(tab.url)));
+    })(),
   );
 });

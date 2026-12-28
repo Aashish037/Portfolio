@@ -1,55 +1,34 @@
-import "./globals.css";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import { ThemeProvider } from "@/components/theme-provider";
-import { SidebarProvider } from "@/components/sidebar-context";
-import { AppWrapper } from "@/components/app-wrapper";
-import { PerformanceMonitor } from "@/components/performance-monitor";
-import { PreloadResources } from "@/components/preload-resources";
-import { ServiceWorkerRegister } from "@/components/service-worker-register";
+import { Host_Grotesk } from "next/font/google";
+import { site } from "@/lib/content";
 
-const inter = Inter({ subsets: ["latin"] });
+// Order matters: the ui files hold per-element styles and have to come last.
+import "./styles/base.css";
+import "./styles/layout.css";
+import "./styles/controls.css";
+import "./styles/motion.css";
+import "./styles/responsive.css";
+import "./styles/ui.css";
+import "./styles/ui-sections.css";
+
+const hostGrotesk = Host_Grotesk({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-host",
+});
 
 export const metadata: Metadata = {
-  title: "Asish Kumar Singh - Full-Stack Developer",
-  description:
-    "Portfolio of Asish Kumar Singh - Full-Stack Developer specializing in React, Next.js, and modern web technologies.",
-  keywords: [
-    "Full-Stack Developer",
-    "React",
-    "Next.js",
-    "TypeScript",
-    "Mobile Developer",
-  ],
-  authors: [{ name: "Asish Kumar Singh" }],
-  openGraph: {
-    title: "Asish Kumar Singh - Full-Stack Developer",
-    description:
-      "Portfolio showcasing modern web development projects and expertise",
-    url: "https://asishkumar.dev",
-    siteName: "Asish Kumar Singh Portfolio",
-    images: [
-      {
-        url: "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg",
-        width: 1200,
-        height: 630,
-        alt: "Asish Kumar Singh - Full-Stack Developer",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Asish Kumar Singh - Full-Stack Developer",
-    description:
-      "Portfolio showcasing modern web development projects and expertise",
-    creator: "@asishkumar_dev",
-    images: [
-      "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg",
-    ],
-  },
+  title: site.title,
+  description: site.description,
 };
+
+// Runs before first paint: saved theme, else the system setting; preloader once per browser session.
+const bootScript = `try {
+  var t = localStorage.getItem('theme');
+  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  if (sessionStorage.getItem('seen')) document.documentElement.classList.add('seen');
+  sessionStorage.setItem('seen', '1');
+} catch (e) {}`;
 
 export default function RootLayout({
   children,
@@ -57,24 +36,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
-        <PreloadResources />
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
-      <body className={inter.className} style={{ overflowX: "hidden" }}>
-        <PerformanceMonitor />
-        <ServiceWorkerRegister />
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <SidebarProvider>
-            <AppWrapper>{children}</AppWrapper>
-          </SidebarProvider>
-        </ThemeProvider>
-      </body>
+      <body className={hostGrotesk.variable}>{children}</body>
     </html>
   );
 }

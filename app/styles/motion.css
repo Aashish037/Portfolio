@@ -1,0 +1,217 @@
+/* Motion */
+.pf .ltr {
+  display: inline-block;
+  transition: font-weight 0.3s ease-out;
+  animation: rise 0.9s cubic-bezier(0.16, 0.9, 0.2, 1) backwards;
+}
+
+.pf .in {
+  animation: in 0.8s cubic-bezier(0.16, 0.9, 0.2, 1) backwards;
+}
+
+.pf .roll {
+  animation: roll 11s 2.4s cubic-bezier(0.75, 0, 0.15, 1) infinite;
+}
+
+.pf .speak {
+  animation: speak 9s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+}
+
+.pf .route {
+  animation: route 6s cubic-bezier(0.5, 0, 0.2, 1) infinite;
+}
+
+.pf .scan {
+  animation: scan 8s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+}
+
+.pf .req {
+  animation: req 4.2s cubic-bezier(0.55, 0, 0.35, 1) infinite;
+}
+
+.pf .load {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  visibility: hidden;
+  background: #0e5a40;
+  color: #f0fff0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: lift 1.55s cubic-bezier(0.8, 0, 0.15, 1) backwards;
+}
+
+.pf .bar {
+  transform-origin: left;
+  animation: bar 0.95s cubic-bezier(0.6, 0, 0.2, 1) backwards;
+}
+
+@keyframes lift {
+  0%,
+  64% {
+    visibility: visible;
+    transform: none;
+  }
+  100% {
+    visibility: visible;
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(110%);
+    font-weight: 300;
+  }
+}
+
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@keyframes roll {
+  0%,
+  20% {
+    transform: translateY(0);
+  }
+  25%,
+  45% {
+    transform: translateY(-20%);
+  }
+  50%,
+  70% {
+    transform: translateY(-40%);
+  }
+  75%,
+  95% {
+    transform: translateY(-60%);
+  }
+  100% {
+    transform: translateY(-80%);
+  }
+}
+
+@keyframes speak {
+  0%,
+  20%,
+  100% {
+    transform: translate(0, 0);
+  }
+  27%,
+  45% {
+    transform: translate(262px, 0);
+  }
+  52%,
+  70% {
+    transform: translate(262px, 172px);
+  }
+  77%,
+  93% {
+    transform: translate(0, 172px);
+  }
+}
+
+@keyframes route {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  60%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes scan {
+  0%,
+  25%,
+  100% {
+    transform: translateX(0);
+  }
+  35%,
+  58% {
+    transform: translateX(170px);
+  }
+  68%,
+  90% {
+    transform: translateX(340px);
+  }
+}
+
+@keyframes req {
+  0% {
+    transform: translateX(0);
+  }
+  75%,
+  100% {
+    transform: translateX(252px);
+  }
+}
+
+@keyframes open {
+  from {
+    clip-path: inset(0 clamp(16px, 5vw, 72px) round 28px);
+  }
+  to {
+    clip-path: inset(0 0 round 0);
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes read {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.pf .phone {
+  display: none;
+}
+
+.pf [hidden] {
+  display: none !important;
+}
+
+.seen .pf {
+  --intro: 0.1s;
+}
+
+.seen .pf .load {
+  animation: none;
+}
+
+.seen .pf .load * {
+  animation: none;
+}
+
+/* Scroll-driven motion. Without support, everything simply shows in its final state */
+@supports (animation-timeline: view()) {
+  .pf .sheet::before {
+    animation: open linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 90%;
+  }
+  .pf .rail::after {
+    animation: grow linear both;
+    animation-timeline: view();
+    animation-range: entry 40% exit 0%;
+  }
+  .pf .read {
+    animation: read linear both;
+    animation-timeline: scroll(root);
+  }
+}

@@ -1,0 +1,212 @@
+/* Layout */
+.pf .wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-inline: clamp(20px, 3vw, 40px);
+}
+
+.pf section {
+  position: relative;
+  scroll-margin-top: 71px;
+  padding-block: clamp(72px, 7.4vw, 104px);
+}
+
+.pf section > .wrap {
+  position: relative;
+}
+
+.pf .sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--sheet);
+}
+
+.pf .sec {
+  display: grid;
+  grid-template-columns: 256px minmax(0, 1fr);
+  gap: 40px 64px;
+}
+
+.pf .head {
+  position: sticky;
+  top: 112px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pf .head h2 {
+  font-size: clamp(32px, 3vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+
+.pf .head p {
+  color: var(--mut);
+  max-width: 26em;
+  text-wrap: pretty;
+}
+
+.pf .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-content: flex-start;
+  align-items: flex-start;
+}
+
+.pf .tags span {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Timeline */
+.pf .rail {
+  position: relative;
+  padding-left: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.pf .rail::before,
+.pf .rail::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 10px;
+  bottom: 0;
+  width: 2px;
+  background: var(--line);
+}
+
+.pf .rail::after {
+  background: var(--acc);
+  transform-origin: top;
+}
+
+.pf .stop {
+  position: relative;
+}
+
+.pf .stop::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: -40px;
+  top: 8px;
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--on);
+  border: 3px solid var(--acc);
+  transition: background-color 0.3s;
+}
+
+.pf .stop:hover::before,
+.pf .now::before {
+  background: var(--acc);
+}
+
+.pf .facts {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+}
+
+.pf .facts > * {
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.pf .facts dt {
+  color: var(--mut);
+}
+
+.pf .job {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 24px 40px;
+  padding-block: 40px;
+  border-top: 1px solid var(--line);
+}
+
+.pf .job:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.pf .job:last-child {
+  padding-bottom: 0;
+}
+
+.pf .skill {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 210px;
+  gap: 12px 32px;
+  padding-block: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.pf .skill h3 {
+  transition: color 0.3s;
+}
+
+.pf .skill:hover h3 {
+  color: var(--acc);
+}
+
+.pf .skill:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.pf .skill p {
+  text-wrap: balance;
+}
+
+.pf .certs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: 16px;
+}
+
+.pf .cert {
+  box-sizing: border-box;
+  min-height: 236px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--band);
+  transition:
+    border-color 0.3s,
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+.pf .cert:hover {
+  border-color: var(--acc);
+  transform: translateY(-4px);
+  color: var(--ink);
+}
+
+.pf .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px 64px;
+  align-items: center;
+}
+
+.pf .strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 32px;
+}

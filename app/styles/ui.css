@@ -1,0 +1,258 @@
+/* Element styles that were inline in the design reference.
+   Imported last, so they win over the shared rules the same way inline styles did. */
+
+.pf {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-host), "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Shared text */
+.pf .muted {
+  color: var(--mut);
+}
+
+.pf .note {
+  color: var(--mut);
+  font-size: 16px;
+}
+
+.pf .strong {
+  font-weight: 600;
+}
+
+.pf .pretty {
+  text-wrap: pretty;
+}
+
+.pf .nowrap {
+  white-space: nowrap;
+}
+
+.pf .block {
+  display: block;
+}
+
+.pf .title {
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+/* Preloader */
+.pf .load-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pf .load-name {
+  display: block;
+  overflow: hidden;
+  font-size: clamp(36px, 4.4vw, 60px);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+
+.pf .bar {
+  display: block;
+  height: 2px;
+  background: #f0fff0;
+}
+
+/* Header */
+.pf .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.pf .header-row {
+  height: 71px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.pf .brand {
+  font-weight: 650;
+  font-size: 18px;
+  padding: 10px 0;
+}
+
+.pf .main-nav {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  font-size: 16px;
+}
+
+.pf .main-nav a {
+  position: relative;
+  padding: 0 16px;
+  line-height: 44px;
+}
+
+.pf .pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 44px;
+  width: 60px;
+  background: var(--surf);
+  border-radius: 8px;
+  opacity: 0;
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.1, 1),
+    width 0.4s cubic-bezier(0.2, 0.7, 0.1, 1),
+    opacity 0.25s;
+}
+
+.pf .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pf .btn-small {
+  height: 44px;
+  font-size: 16px;
+}
+
+.pf .btn-icon {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+
+.pf .btn-menu {
+  padding: 0 16px;
+}
+
+.pf .read {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--acc);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.pf .phone-menu {
+  flex-direction: column;
+  padding: 8px 20px 24px;
+  font-size: 26px;
+  font-weight: 550;
+  line-height: 1.2;
+  border-top: 1px solid var(--line);
+}
+
+.pf .phone-menu a {
+  padding: 11px 0;
+}
+
+.pf .phone-menu .accent {
+  color: var(--acc);
+}
+
+/* Hero */
+.pf .intro {
+  padding-top: clamp(40px, 5vw, 72px);
+  padding-bottom: clamp(56px, 5vw, 72px);
+}
+
+.pf .hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.pf .hero-name {
+  font-size: clamp(52px, 6.4vw, 88px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  padding: 0.04em 0.06em 0.16em 0;
+  cursor: default;
+}
+
+.pf .hero-gap {
+  display: inline-block;
+  width: 0.24em;
+}
+
+.pf .hero-role {
+  font-size: clamp(25px, 2.5vw, 32px);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+}
+
+.pf .roll-window {
+  display: block;
+  height: 1.25em;
+  overflow: hidden;
+  color: var(--acc);
+}
+
+.pf .hero-intro {
+  max-width: 33em;
+  font-size: 18px;
+  color: var(--mut);
+  text-wrap: pretty;
+}
+
+.pf .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.pf .btn-copy {
+  min-width: 154px;
+}
+
+.pf .hero-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pf .hero-figure figcaption {
+  text-wrap: balance;
+  color: var(--mut);
+  font-size: 16px;
+}
+
+.pf .diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--fill);
+  border-radius: 12px;
+}
+
+.pf .strip {
+  margin-top: clamp(48px, 5vw, 72px);
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.pf .tabular {
+  font-variant-numeric: tabular-nums;
+}

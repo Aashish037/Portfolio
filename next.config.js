@@ -1,38 +1,21 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  experimental: {
-    optimizeCss: true,
-    optimizePackageImports: ["lucide-react", "@radix-ui/react-icons"],
-  },
-  images: {
-    formats: ["image/webp", "image/avif"],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
-    minimumCacheTTL: 60,
-    domains: ["images.pexels.com"],
-  },
-  compress: true,
   poweredByHeader: false,
   reactStrictMode: true,
-  compiler: {
-    removeConsole: process.env.NODE_ENV === "production",
-  },
-  webpack: (config, { dev, isServer }) => {
-    // Optimize bundle size
-    if (!dev && !isServer) {
-      config.optimization.splitChunks = {
-        chunks: "all",
-        cacheGroups: {
-          vendor: {
-            test: /[\\/]node_modules[\\/]/,
-            name: "vendors",
-            chunks: "all",
-          },
-        },
-      };
-    }
-
-    return config;
+  // Pages and resume files from the previous site, so old links keep working.
+  async redirects() {
+    return [
+      { source: "/about", destination: "/", permanent: true },
+      { source: "/experience", destination: "/#experience", permanent: true },
+      { source: "/projects/:id*", destination: "/#work", permanent: true },
+      { source: "/skills", destination: "/#skills", permanent: true },
+      { source: "/contact", destination: "/#contact", permanent: true },
+      {
+        source: "/documents/:file*",
+        destination: "/resume.pdf",
+        permanent: true,
+      },
+    ];
   },
 };
 

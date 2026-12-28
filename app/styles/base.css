@@ -1,0 +1,63 @@
+body {
+  margin: 0;
+}
+
+/* Tokens: light theme. --intro is how long the hero waits for the preloader */
+.pf {
+  --intro: 1.1s;
+  --bg: #f0f8ff;
+  --band: #f0fff0;
+  --surf: #dcede6;
+  --ink: #0c1a16;
+  --mut: #495d57;
+  --line: #c6d9d4;
+  --acc: #0e5a40;
+  --fill: #0e5a40;
+}
+
+/* Tokens: dark theme */
+[data-theme="dark"] .pf {
+  --bg: #0a1012;
+  --band: #0d1915;
+  --surf: #15231e;
+  --ink: #f0f8ff;
+  --mut: #9db0ac;
+  --line: #263732;
+  --acc: #86ddb4;
+  --fill: #12694b;
+}
+
+.pf.fade * {
+  transition:
+    background-color 0.5s,
+    color 0.5s,
+    border-color 0.5s !important;
+}
+
+.pf a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pf a:hover {
+  color: var(--acc);
+}
+
+.pf ::selection {
+  background: var(--fill);
+  color: #f0fff0;
+}
+
+.pf :focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 4px;
+}
+
+.pf h1,
+.pf h2,
+.pf h3,
+.pf p,
+.pf dl,
+.pf dd {
+  margin: 0;
+}

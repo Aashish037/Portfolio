@@ -1,0 +1,93 @@
+/* Buttons and links */
+.pf .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 48px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 550;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    border-color 0.25s;
+}
+
+.pf .solid {
+  background: var(--ink);
+  color: var(--bg);
+  border: 1px solid var(--ink);
+}
+
+.pf .solid:hover {
+  background: var(--fill);
+  border-color: var(--fill);
+  color: #f0fff0;
+}
+
+.pf .ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.pf .ghost:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.pf .ul {
+  background: linear-gradient(currentColor, currentColor) 0 100%/100% 1px
+    no-repeat;
+  padding-bottom: 3px;
+  transition: background-size 0.4s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+.pf .ul:hover,
+.pf a:hover > .ul {
+  background-size: 0 1px;
+  background-position: 100% 100%;
+}
+
+.pf .arr {
+  flex: none;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+.pf a:hover .arr {
+  transform: translate(3px, -3px);
+}
+
+.pf .art {
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+.pf .job:hover .art {
+  transform: scale(1.05);
+}
+
+.pf .sun,
+.pf .moon {
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.1, 1),
+    opacity 0.3s;
+  transform-origin: 10px 10px;
+}
+
+.pf .moon {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.4);
+}
+
+[data-theme="dark"] .pf .moon {
+  opacity: 1;
+  transform: none;
+}
+
+[data-theme="dark"] .pf .sun {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.4);
+}

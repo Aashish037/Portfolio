@@ -1,0 +1,162 @@
+/* Element styles for the timeline, projects, skills, certificates and contact. Follows ui.css. */
+
+/* Timeline */
+.pf .stop-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 24px;
+  align-items: baseline;
+}
+
+.pf .stop-role {
+  margin: 4px 0 24px;
+}
+
+.pf .stop .tags {
+  margin-top: 14px;
+}
+
+.pf .stop .certs {
+  margin-top: 24px;
+}
+
+/* Projects */
+.pf .frame {
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  align-self: start;
+}
+
+.pf .frame-video-call {
+  background: var(--fill);
+}
+
+.pf .frame-delivery-route {
+  background: var(--surf);
+}
+
+.pf .frame-gesture-scan {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.pf .fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pf .job-text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.pf .result {
+  color: var(--acc);
+  font-weight: 650;
+}
+
+.pf .job-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  font-weight: 600;
+}
+
+/* Skills and certificates */
+.pf .skill h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.pf .skill:last-child {
+  padding-bottom: 0;
+}
+
+.pf .cert-title {
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 600;
+  text-wrap: pretty;
+}
+
+.pf .cert-issuer {
+  line-height: 1.45;
+}
+
+.pf .cert-link {
+  margin-top: auto;
+  padding-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--acc);
+}
+
+/* Contact */
+.pf .contact {
+  --sheet: var(--fill);
+  --acc: #f0fff0;
+  color: #f0fff0;
+  padding-bottom: 28px;
+}
+
+.pf .contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: 40px 64px;
+  align-items: end;
+}
+
+.pf .contact-grid h2 {
+  font-size: clamp(36px, 4.7vw, 64px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.pf .contact-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.pf .contact-text p {
+  max-width: 30em;
+  text-wrap: pretty;
+}
+
+.pf .contact-email {
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.pf .site-footer {
+  margin-top: clamp(56px, 6vw, 88px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(240, 255, 240, 0.35);
+}
+
+.pf .footer-item {
+  padding: 10px 0;
+}
+
+.pf .footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
