@@ -9,7 +9,7 @@ const contentSecurityPolicy = [
   `connect-src 'self'${isDev ? " ws:" : ""}`,
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self' https://github.com",
+  "form-action 'self'",
   "frame-ancestors 'none'",
 ].join("; ");
 

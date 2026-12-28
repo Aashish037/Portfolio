@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SignOutButton } from "@/components/admin/session-buttons";
+import { signOut } from "@/app/admin/login/actions";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { requireAdmin } from "@/lib/auth";
 
@@ -27,7 +27,11 @@ export default async function PanelLayout({
             >
               View site
             </a>
-            <SignOutButton />
+            <form action={signOut}>
+              <button type="submit" className="btn ghost btn-small">
+                Sign out
+              </button>
+            </form>
           </div>
         </div>
       </header>

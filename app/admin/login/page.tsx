@@ -1,16 +1,11 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { SignInButton } from "@/components/admin/session-buttons";
+import { LoginForm } from "@/components/admin/login-form";
 import { isAdmin, missingAuthSettings } from "@/lib/auth";
 
-export default async function LoginPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ error?: string }>;
-}) {
+export default async function LoginPage() {
   if (await isAdmin()) redirect("/admin");
   const missing = missingAuthSettings();
-  const { error } = await searchParams;
 
   return (
     <main className="wrap admin-login">
@@ -21,17 +16,7 @@ export default async function LoginPage({
           site: {missing.join(", ")}.
         </p>
       ) : (
-        <>
-          <p>Only the owner of this portfolio can sign in.</p>
-          {error && (
-            <p className="admin-error" role="alert">
-              {error === "AccessDenied"
-                ? "That GitHub account can't open this admin."
-                : "Sign-in didn't work. Please try again."}
-            </p>
-          )}
-          <SignInButton />
-        </>
+        <LoginForm />
       )}
       <Link href="/">
         <span className="ul">Back to the website</span>

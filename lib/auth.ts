@@ -1,39 +1,67 @@
 import "server-only";
-import { getServerSession, type NextAuthOptions } from "next-auth";
-import GithubProvider from "next-auth/providers/github";
+import {
+  createHash,
+  createHmac,
+  scryptSync,
+  timingSafeEqual,
+} from "node:crypto";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
-// The numeric ID of github.com/Aashish037. Unlike a username, it can never pass to someone else.
-const ADMIN_GITHUB_ID = "114501353";
+const COOKIE = "portfolio-admin";
+const SESSION_SECONDS = 7 * 24 * 60 * 60;
+const MIN_PASSWORD_LENGTH = 12;
 
-const required = ["GITHUB_ID", "GITHUB_SECRET", "NEXTAUTH_SECRET"];
+const password = () => process.env.ADMIN_PASSWORD ?? "";
 
-/** Names of the sign-in settings that still have to be added. */
-export const missingAuthSettings = () =>
-  required.filter((name) => !process.env[name]);
+/** What still has to be added before anyone can sign in. */
+export function missingAuthSettings() {
+  const missing: string[] = [];
+  if (!process.env.DATABASE_URL) missing.push("DATABASE_URL");
+  if (password().length < MIN_PASSWORD_LENGTH) {
+    missing.push(`ADMIN_PASSWORD (at least ${MIN_PASSWORD_LENGTH} characters)`);
+  }
+  return missing;
+}
 
-export const authOptions: NextAuthOptions = {
-  secret: process.env.NEXTAUTH_SECRET,
-  providers: [
-    GithubProvider({
-      clientId: process.env.GITHUB_ID ?? "",
-      clientSecret: process.env.GITHUB_SECRET ?? "",
-    }),
-  ],
-  session: { strategy: "jwt", maxAge: 7 * 24 * 60 * 60 },
-  pages: { signIn: "/admin/login", error: "/admin/login" },
-  callbacks: {
-    signIn: ({ account }) =>
-      account?.provider === "github" &&
-      account.providerAccountId === ADMIN_GITHUB_ID,
-    session: ({ session, token }) => ({ ...session, userId: token.sub }),
-  },
+const sameText = (a: string, b: string) => {
+  const digest = (text: string) => createHash("sha256").update(text).digest();
+  return timingSafeEqual(digest(a), digest(b));
 };
+
+export const isPasswordCorrect = (attempt: string) =>
+  sameText(attempt, password());
+
+// The signing key comes from the password, so changing the password signs everyone out.
+let signingKey: Buffer | undefined;
+function sign(text: string) {
+  signingKey ??= scryptSync(password(), "portfolio-admin-session", 32);
+  return createHmac("sha256", signingKey).update(text).digest("hex");
+}
+
+export async function startSession() {
+  const expires = String(Date.now() + SESSION_SECONDS * 1000);
+  (await cookies()).set(COOKIE, `${expires}.${sign(expires)}`, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/admin",
+    maxAge: SESSION_SECONDS,
+  });
+}
+
+export async function endSession() {
+  (await cookies()).delete({ name: COOKIE, path: "/admin" });
+}
 
 export async function isAdmin() {
   if (missingAuthSettings().length) return false;
-  const session = await getServerSession(authOptions);
-  return (session as { userId?: string } | null)?.userId === ADMIN_GITHUB_ID;
+  const [expires, signature] =
+    (await cookies()).get(COOKIE)?.value.split(".") ?? [];
+  if (!expires || !signature || !sameText(signature, sign(expires))) {
+    return false;
+  }
+  return Number(expires) > Date.now();
 }
 
 /** Call at the top of every admin page. */
