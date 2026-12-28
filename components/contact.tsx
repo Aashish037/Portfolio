@@ -1,7 +1,8 @@
 import { ExternalLink } from "@/components/external-link";
-import { contact, site } from "@/lib/content";
+import type { Settings } from "@/lib/schema";
 
-export function Contact() {
+export function Contact({ settings }: { settings: Settings }) {
+  const { contact, site } = settings;
   return (
     <section className="sheet contact" id="contact">
       <div className="wrap">
@@ -15,7 +16,9 @@ export function Contact() {
           </div>
         </div>
         <footer className="site-footer">
-          <span className="footer-item">{site.fullName}, 2026</span>
+          <span className="footer-item">
+            {site.fullName}, {new Date().getFullYear()}
+          </span>
           <span className="footer-links">
             <ExternalLink href={site.linkedin} className="footer-item">
               <span className="ul">LinkedIn</span>

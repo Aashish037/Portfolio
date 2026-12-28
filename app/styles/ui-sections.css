@@ -23,6 +23,7 @@
 
 /* Projects */
 .pf .frame {
+  position: relative;
   border-radius: 10px;
   overflow: hidden;
   aspect-ratio: 4 / 3;
@@ -46,6 +47,12 @@
   display: block;
   width: 100%;
   height: 100%;
+}
+
+.pf .thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .pf .job-text {
@@ -136,6 +143,10 @@
 }
 
 .pf .contact-email {
+  max-width: 100%;
+  padding-block: 8px;
+  margin-block: -8px;
+  overflow-wrap: anywhere;
   font-size: clamp(20px, 2vw, 26px);
   line-height: 1.4;
   font-weight: 600;
@@ -159,4 +170,20 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px 28px;
+}
+
+/* Drawings off the screen stop moving, to save battery */
+.pf .paused * {
+  animation-play-state: paused !important;
+}
+
+/* Small phones: larger words in the hero diagram */
+@media (max-width: 480px) {
+  .pf .diagram {
+    font-size: 22px;
+  }
+
+  .pf .diagram > text {
+    transform: translateX(8px);
+  }
 }

@@ -2,91 +2,104 @@ import { CertificateCard } from "@/components/certificate-card";
 import { Contact } from "@/components/contact";
 import { Header } from "@/components/header";
 import { Hero } from "@/components/hero";
+import { PauseOffscreen } from "@/components/pause-offscreen";
 import { Preloader } from "@/components/preloader";
 import { ProjectRow } from "@/components/project-row";
 import { RevealObserver } from "@/components/reveal-observer";
 import { Section } from "@/components/section";
 import { SkillRow } from "@/components/skill-row";
 import { Timeline, TimelineStop } from "@/components/timeline";
-import {
-  certificates,
-  certificatesWhen,
-  degree,
-  experience,
-  projects,
-  skills,
-} from "@/lib/content";
+import { getContent } from "@/lib/content";
+import { navLinks } from "@/lib/nav";
 
-export default function Home() {
+export default async function Home() {
+  const { settings, items } = await getContent();
+  const { site, headings } = settings;
+  const links = navLinks(items);
+  const shows = (id: string) => links.some((link) => link.id === id);
+
   return (
     <div className="pf" id="top">
-      <Preloader />
-      <Header />
+      <Preloader name={site.name} />
+      <Header name={site.name} resume={site.resume} links={links} />
       <main>
-        <Hero />
+        <Hero settings={settings} />
 
-        <Section
-          id="experience"
-          title="Experience"
-          intro="Backend on a live SaaS product now, mobile before it."
-          band
-        >
-          <Timeline on="band">
-            {experience.map((stop, i) => (
-              <TimelineStop key={stop.title} stop={stop} current={i === 0} />
-            ))}
-          </Timeline>
-        </Section>
+        {shows("experience") && (
+          <Section
+            id="experience"
+            title={headings.experienceTitle}
+            intro={headings.experienceIntro}
+            band
+          >
+            <Timeline on="band">
+              {items.experience.map((stop, i) => (
+                <TimelineStop key={i} stop={stop} current={i === 0} />
+              ))}
+            </Timeline>
+          </Section>
+        )}
 
-        <Section
-          id="work"
-          title="Selected work"
-          intro="Three projects I built across web, mobile and machine learning."
-        >
-          <div>
-            {projects.map((project) => (
-              <ProjectRow key={project.title} project={project} />
-            ))}
-          </div>
-        </Section>
+        {shows("work") && (
+          <Section
+            id="work"
+            title={headings.workTitle}
+            intro={headings.workIntro}
+          >
+            <div>
+              {items.projects.map((project, i) => (
+                <ProjectRow key={i} project={project} />
+              ))}
+            </div>
+          </Section>
+        )}
 
-        <Section
-          id="skills"
-          title="Skills"
-          intro="What I use, and where I have used it."
-          band
-        >
-          <div>
-            {skills.map((skill) => (
-              <SkillRow key={skill.title} skill={skill} />
-            ))}
-          </div>
-        </Section>
+        {shows("skills") && (
+          <Section
+            id="skills"
+            title={headings.skillsTitle}
+            intro={headings.skillsIntro}
+            band
+          >
+            <div>
+              {items.skills.map((skill, i) => (
+                <SkillRow key={i} skill={skill} />
+              ))}
+            </div>
+          </Section>
+        )}
 
-        <Section
-          id="education"
-          title="Education and certificates"
-          intro="My degree, and three courses with certificates you can open."
-        >
-          <Timeline on="bg">
-            <TimelineStop stop={degree} current />
-            <TimelineStop
-              stop={{ title: "Certificates", when: certificatesWhen }}
-            >
-              <div className="certs">
-                {certificates.map((certificate) => (
-                  <CertificateCard
-                    key={certificate.href}
-                    certificate={certificate}
-                  />
-                ))}
-              </div>
-            </TimelineStop>
-          </Timeline>
-        </Section>
+        {shows("education") && (
+          <Section
+            id="education"
+            title={headings.educationTitle}
+            intro={headings.educationIntro}
+          >
+            <Timeline on="bg">
+              {items.education.map((stop, i) => (
+                <TimelineStop key={i} stop={stop} current={i === 0} />
+              ))}
+              {items.certificates.length > 0 && (
+                <TimelineStop
+                  stop={{
+                    title: headings.certificatesTitle,
+                    when: headings.certificatesWhen,
+                  }}
+                >
+                  <div className="certs">
+                    {items.certificates.map((certificate, i) => (
+                      <CertificateCard key={i} certificate={certificate} />
+                    ))}
+                  </div>
+                </TimelineStop>
+              )}
+            </Timeline>
+          </Section>
+        )}
       </main>
-      <Contact />
+      <Contact settings={settings} />
       <RevealObserver />
+      <PauseOffscreen />
     </div>
   );
 }

@@ -43,6 +43,15 @@
   font-weight: 600;
 }
 
+.pf .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Preloader */
 .pf .load-inner {
   display: flex;
@@ -149,6 +158,9 @@
 }
 
 .pf .phone-menu {
+  max-height: calc(100dvh - 72px);
+  box-sizing: border-box;
+  overflow-y: auto;
   flex-direction: column;
   padding: 8px 20px 24px;
   font-size: 26px;

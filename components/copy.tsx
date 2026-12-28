@@ -1,4 +1,4 @@
-/** Renders text from content.ts, keeping [bracketed] words on one line. */
+/** Renders text from the saved content, keeping [bracketed] words on one line. */
 export function Copy({ text }: { text: string }) {
   return text.split(/\[(.+?)\]/).map((part, i) =>
     i % 2 ? (

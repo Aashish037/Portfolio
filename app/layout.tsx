@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Host_Grotesk } from "next/font/google";
-import { site } from "@/lib/content";
+import { getContent } from "@/lib/content";
 
 // Order matters: the ui files hold per-element styles and have to come last.
 import "./styles/base.css";
@@ -17,10 +17,10 @@ const hostGrotesk = Host_Grotesk({
   variable: "--font-host",
 });
 
-export const metadata: Metadata = {
-  title: site.title,
-  description: site.description,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { title, description } = (await getContent()).settings.site;
+  return { title, description };
+}
 
 // Runs before first paint: saved theme, else the system setting; preloader once per browser session.
 const bootScript = `try {

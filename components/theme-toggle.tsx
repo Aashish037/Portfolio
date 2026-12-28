@@ -5,6 +5,9 @@ import { prefersReducedMotion } from "@/lib/motion";
 
 type Theme = "light" | "dark";
 
+const currentTheme = (): Theme =>
+  document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+
 /** Opens the new theme as a circle from the button. */
 function revealFrom(button: HTMLElement, apply: () => void) {
   const box = button.getBoundingClientRect();
@@ -46,14 +49,10 @@ export function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>("light");
 
   // The inline script in the layout has already picked the theme.
-  useEffect(() => {
-    setTheme(
-      document.documentElement.dataset.theme === "dark" ? "dark" : "light",
-    );
-  }, []);
+  useEffect(() => setTheme(currentTheme()), []);
 
   const toggle = (event: React.MouseEvent<HTMLButtonElement>) => {
-    const next: Theme = theme === "dark" ? "light" : "dark";
+    const next: Theme = currentTheme() === "dark" ? "light" : "dark";
     const apply = () => {
       document.documentElement.dataset.theme = next;
       setTheme(next);

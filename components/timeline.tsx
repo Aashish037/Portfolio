@@ -1,6 +1,6 @@
 import { Copy } from "@/components/copy";
 import { Tags } from "@/components/tags";
-import type { Fact, Stop } from "@/lib/content";
+import type { Fact, Stop } from "@/lib/schema";
 
 type TimelineProps = {
   /** Section background, used to fill the hollow dots. */
@@ -46,8 +46,8 @@ export function TimelineStop({ stop, current, children }: TimelineStopProps) {
         <span className="muted">{stop.when}</span>
       </div>
       {stop.role && <p className="stop-role">{stop.role}</p>}
-      {stop.facts && <FactList facts={stop.facts} />}
-      {stop.tags && <Tags tags={stop.tags} />}
+      {stop.facts && stop.facts.length > 0 && <FactList facts={stop.facts} />}
+      {stop.tags && stop.tags.length > 0 && <Tags tags={stop.tags} />}
       {children}
     </article>
   );

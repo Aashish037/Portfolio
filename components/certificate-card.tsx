@@ -1,6 +1,6 @@
 import { Copy } from "@/components/copy";
 import { ArrowIcon, ExternalLink } from "@/components/external-link";
-import type { Certificate } from "@/lib/content";
+import type { Certificate } from "@/lib/schema";
 
 export function CertificateCard({ certificate }: { certificate: Certificate }) {
   return (

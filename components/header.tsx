@@ -3,9 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { MainNav } from "@/components/main-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { navLinks, site } from "@/lib/content";
+import type { NavLink } from "@/lib/nav";
 
-export function Header() {
+type HeaderProps = { name: string; resume: string; links: NavLink[] };
+
+export function Header({ name, resume, links }: HeaderProps) {
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
 
@@ -26,12 +28,12 @@ export function Header() {
     <header className="site-header">
       <div className="wrap header-row">
         <a href="#top" className="brand">
-          {site.name}
+          {name}
         </a>
-        <MainNav />
+        <MainNav links={links} />
         <div className="header-actions">
           <ThemeToggle />
-          <a className="btn solid desk btn-small" href={site.resume}>
+          <a className="btn solid desk btn-small" href={resume}>
             Resume
           </a>
           <button
@@ -53,12 +55,12 @@ export function Header() {
         aria-label="Menu"
         hidden={!open}
       >
-        {navLinks.map((link) => (
+        {links.map((link) => (
           <a key={link.id} href={`#${link.id}`} onClick={close}>
             {link.label}
           </a>
         ))}
-        <a href={site.resume} className="accent" onClick={close}>
+        <a href={resume} className="accent" onClick={close}>
           Resume
         </a>
       </nav>

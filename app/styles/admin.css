@@ -1,0 +1,234 @@
+/* Admin only. Uses the same tokens and buttons as the website. */
+.pf.admin {
+  min-height: 100dvh;
+}
+
+.admin-main,
+.admin-login {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-block: 40px 72px;
+}
+
+.admin-login {
+  align-items: flex-start;
+  max-width: 560px;
+}
+
+.admin h1 {
+  font-size: clamp(30px, 3vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.admin .btn {
+  white-space: nowrap;
+}
+
+/* Keeps the field being edited clear of the header and the Save bar */
+.admin-field > * {
+  scroll-margin-block: 96px;
+}
+
+.admin .btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.admin-main > .btn {
+  align-self: flex-start;
+}
+
+.admin-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.admin-back {
+  align-self: flex-start;
+  padding-block: 8px;
+}
+
+.admin-cards,
+.admin-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.admin-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: 16px;
+}
+
+.pf .admin-card {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--band);
+}
+
+.pf .admin-card:hover {
+  border-color: var(--acc);
+  color: var(--ink);
+}
+
+.admin-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.admin-thumb {
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.admin-item {
+  flex: 1 1 180px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+
+.admin-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 720px;
+}
+
+.admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.admin-field input,
+.admin-field textarea,
+.admin-field select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--band);
+  border: 1px solid var(--mut);
+  border-radius: 8px;
+}
+
+.admin-field textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.admin-field [aria-invalid="true"] {
+  border-color: var(--err);
+}
+
+.admin {
+  --err: #a3261d;
+}
+
+[data-theme="dark"] .admin {
+  --err: #ff9d92;
+}
+
+.pf .admin-error {
+  color: var(--err);
+}
+
+.pf .admin-error:empty {
+  display: none;
+}
+
+.admin-rows {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.admin-rows > .btn,
+.admin-file > .btn,
+.admin-add {
+  align-self: flex-start;
+}
+
+.admin-file {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pf .admin-preview {
+  width: min(320px, 100%);
+}
+
+.admin-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.admin-check input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--acc);
+}
+
+.admin-save {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding-block: 14px;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 420px) {
+  .admin .header-row {
+    gap: 8px;
+  }
+
+  .admin .btn-small {
+    padding-inline: 10px;
+  }
+
+  .admin .header-actions .btn-icon {
+    display: none;
+  }
+}

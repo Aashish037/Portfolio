@@ -3,38 +3,37 @@ import { CopyEmail } from "@/components/copy-email";
 import { TenantDiagram } from "@/components/drawings/tenant-diagram";
 import { FactStrip } from "@/components/fact-strip";
 import { HeroName } from "@/components/hero-name";
-import { hero } from "@/lib/content";
+import { RollingWords } from "@/components/rolling-words";
+import type { Settings } from "@/lib/schema";
 
 const afterIntro = (seconds: number) => ({
   animationDelay: `calc(var(--intro) + ${seconds}s)`,
 });
 
-export function Hero() {
-  // The first word is repeated at the end so the loop has no visible jump.
-  const words = [...hero.rolling, hero.rolling[0]];
+/** "a, b, c and d" */
+const sentence = (words: string[]) =>
+  words.length > 1
+    ? `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}`
+    : words[0];
+
+export function Hero({ settings }: { settings: Settings }) {
+  const { hero, site, strip } = settings;
 
   return (
     <section className="intro" aria-label="Introduction">
       <div className="wrap">
         <div className="hero">
           <div className="hero-text">
-            <HeroName />
-            <p
-              className="in hero-role"
-              aria-label={hero.leadLabel}
-              style={{ animationDelay: "1.35s" }}
-            >
+            <HeroName name={site.name} />
+            <p className="in hero-role" style={{ animationDelay: "1.35s" }}>
+              <span className="sr-only">
+                {hero.lead} {sentence(hero.rolling)}.
+              </span>
               <span className="block" aria-hidden="true">
                 {hero.lead}
               </span>
               <span className="roll-window" aria-hidden="true">
-                <span className="roll block">
-                  {words.map((word, i) => (
-                    <span key={i} className="block">
-                      {word}
-                    </span>
-                  ))}
-                </span>
+                <RollingWords words={hero.rolling} />
               </span>
             </p>
             <p className="in hero-intro" style={afterIntro(0.35)}>
@@ -44,7 +43,7 @@ export function Hero() {
               <a className="btn solid" href="#work">
                 See my work
               </a>
-              <CopyEmail />
+              <CopyEmail email={site.email} />
             </div>
           </div>
           <figure className="in hero-figure" style={afterIntro(0.4)}>
@@ -52,7 +51,7 @@ export function Hero() {
             <figcaption>{hero.caption}</figcaption>
           </figure>
         </div>
-        <FactStrip />
+        <FactStrip strip={strip} />
       </div>
     </section>
   );

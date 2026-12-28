@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { site } from "@/lib/content";
 
-export function CopyEmail() {
+export function CopyEmail({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -14,10 +13,10 @@ export function CopyEmail() {
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(site.email);
+      await navigator.clipboard.writeText(email);
       setCopied(true);
     } catch {
-      location.href = `mailto:${site.email}`;
+      location.href = `mailto:${email}`;
     }
   };
 
