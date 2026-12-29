@@ -21,7 +21,13 @@ const hostGrotesk = Host_Grotesk({
 
 export async function generateMetadata(): Promise<Metadata> {
   const { title, description } = (await getContent()).settings.site;
-  return { title, description };
+  return {
+    metadataBase: new URL("https://asishsingh.vercel.app"),
+    title,
+    description,
+    openGraph: { type: "website", url: "/", title, description },
+    twitter: { card: "summary_large_image", title, description },
+  };
 }
 
 // Runs before first paint: saved theme, else the system setting; preloader once per browser session.
